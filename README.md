@@ -128,6 +128,8 @@ require("mdview").setup({
   mode = "split",           -- default: "replace"
   split_follow = "cursor",  -- default: "viewport"
   theme = "nvim",           -- optional: "dark", "light", "nvim"
+  margin = "0 0 4 4",       -- pixels: top right bottom left
+  center = true,            -- center the document column, not its text
   preset = "fluid",         -- optional: raw + reader smoothing
   zbelow = true,            -- optional: allow popups to cover the raster
   keymap = "<leader>md",    -- default: "<leader>md", set to false to disable

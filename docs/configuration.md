@@ -16,6 +16,8 @@ No option installs packages or builds a renderer.
 | `split_follow` | `"viewport"` | Follow the first displayed source line, or `"cursor"` for minimum active-content reveal. Split only. |
 | `theme` | Preserve configured CSS | `"dark"`, `"light"` or `"nvim"` color overrides. |
 | `stylesheet` | Plugin's `styles/markdown.css` | Path to the base stylesheet. |
+| `margin` | Preserve stylesheet spacing (stock: `"4 48 32 48"`) | Four nonnegative integer pixels (0–4096 each), in top/right/bottom/left order. Replaces the document column's padding. Top and bottom scroll with the document. |
+| `center` | Preserve stylesheet alignment (stock: centered) | `true` centers the document column horizontally; `false` aligns it left. Neither changes text alignment or the stylesheet's maximum width (stock: 720 px). Applies in reader and split. |
 | `renderer` | Plugin's `build/mdview-preview` | Path to the built native worker, not the optional Mermaid CLI. |
 | `preset` | No preset | `"fluid"` supplies `raw=true`, `smooth=true`, `factor=0.6`, `clamp=84`. |
 | `raw` | Off unless requested by environment/layers | `true` requests local Kitty RGBA transport; `false` forbids it. |

@@ -160,8 +160,22 @@ local function kitty_layer(s)
   query()
 end
 
+local function margin_padding(margin)
+  local message = "mdview: margin must be four nonnegative integer pixels: 'top right bottom left'"
+  assert(type(margin) == "string", message)
+  local values = {}
+  for value in margin:gmatch("%S+") do
+    assert(#values < 4 and value:match("^%d+$") and tonumber(value) <= 4096, message .. " (maximum 4096 per side)")
+    values[#values+1] = tonumber(value) .. "px"
+  end
+  assert(#values == 4, message)
+  return table.concat(values, " ")
+end
+
 function M.setup(opts)
   opts = opts or {}
+  if opts.margin ~= nil then margin_padding(opts.margin) end
+  assert(opts.center == nil or type(opts.center) == "boolean", "mdview: center must be boolean")
   assert(opts.preset == nil or opts.preset == "fluid", "mdview: unknown preset " .. tostring(opts.preset))
   assert(opts.zbelow == nil or type(opts.zbelow) == "boolean", "mdview: zbelow must be boolean")
   assert(opts.alerts == nil or type(opts.alerts) == "boolean", "mdview: alerts must be boolean")
@@ -316,10 +330,17 @@ function M.open(mode)
   local mermaid = options.mermaid
   local alerts = options.alerts == true
   local base_css
-  if theme then
+  if theme or options.margin or options.center ~= nil then
     base_css = table.concat(vim.fn.readfile(options.stylesheet), "\n")
     s.stylesheet = directory .. "/markdown.css"
-    s.palette = require("mdview.theme").resolve(theme)
+    if options.margin then
+      base_css = base_css .. "\n.markdown-body { padding: " .. margin_padding(options.margin) .. "; }"
+    end
+    if options.center ~= nil then
+      local side = options.center and "auto" or "0"
+      base_css = base_css .. "\n.markdown-body { margin-left: " .. side .. "; margin-right: " .. side .. "; }"
+    end
+    if theme then s.palette = require("mdview.theme").resolve(theme) end
   end
   session = s
   kitty_layer(s)
@@ -480,8 +501,9 @@ function M.open(mode)
       s.tick, s.width, s.height = tick, w, h
       s.snapshot = directory .. "/snapshot.md"
       vim.fn.writefile(s.source_lines, s.snapshot)
-      if theme then
-        vim.fn.writefile(vim.split(base_css .. "\n" .. require("mdview.theme").css(s.palette), "\n", {plain=true}), s.stylesheet)
+      if base_css then
+        local css = theme and (base_css .. "\n" .. require("mdview.theme").css(s.palette)) or base_css
+        vim.fn.writefile(vim.split(css, "\n", {plain=true}), s.stylesheet)
       end
       local name = api.nvim_buf_get_name(source_buf)
       local base = name ~= "" and vim.fn.fnamemodify(name, ":h") or vim.fn.getcwd()
