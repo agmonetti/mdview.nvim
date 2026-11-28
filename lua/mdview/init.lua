@@ -333,6 +333,10 @@ function M.open(mode)
   if theme or options.margin or options.center ~= nil then
     base_css = table.concat(vim.fn.readfile(options.stylesheet), "\n")
     s.stylesheet = directory .. "/markdown.css"
+    if options.margin or options.center ~= nil then
+      -- litehtml does not give <main> a block box by default.
+      base_css = base_css .. "\n.markdown-body { display: block; }"
+    end
     if options.margin then
       base_css = base_css .. "\n.markdown-body { padding: " .. margin_padding(options.margin) .. "; }"
     end

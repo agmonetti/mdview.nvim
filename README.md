@@ -136,6 +136,8 @@ require("mdview").setup({
 })
 ```
 
+- **Layout:** `margin` sets document spacing in pixels. With the stock stylesheet,
+  `center = true` centers a reading column up to 720 px wide within the preview pane.
 - **Split follow:** `viewport` follows the first displayed source line; `cursor`
   minimally scrolls to keep active content visible. A Mermaid diagram maps to its
   whole block, not individual entities or relations. Cursor-follow Kitty visual
